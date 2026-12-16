@@ -142,25 +142,26 @@ const ML_PROJECTS = [
   {
     id: "sessionscout",
     name: "SessionScout",
-    tagline: "Real-time E-commerce Conversion Scoring",
+    tagline: "Real-Time E-Commerce Purchase Prediction",
     type: "ML Systems",
     typeClass: "term",
-    badge: "AUC 0.9868",
-    desc: "4-model cascade (LR → XGBoost → LSTM → Transformer) predicting mid-session purchase probability at sub-30ms latency. Confidence-gated escalation cuts GPU inference cost by 60%.",
+    badge: "AUC 0.958",
+    desc: "4-model cascade (LR → XGBoost → LSTM → Transformer) predicting purchase probability across 241K sessions. Caught a label leak via live-demo testing on 5,640 real buyer sessions — rebuilt the pipeline, retrained, and added regression tests to prevent recurrence.",
     stack: [
       "PyTorch",
       "LSTM",
+      "Transformer",
       "XGBoost",
       "FastAPI",
       "Redis",
       "Docker",
       "HuggingFace",
     ],
-    metrics: ["AUC 0.9868", "27ms p95", "121 tests", "93% cov"],
-    github: "https://github.com/MohammedAhmeduddin",
+    metrics: ["AUC 0.958", "27ms p95", "145 tests", "94% cov"],
+    github: "https://github.com/MohammedAhmeduddin/sessionscout",
     live: "https://huggingface.co/spaces/AhmeduddinMohammed/sessionscout",
     highlight:
-      "Bidirectional LSTM (256 hidden, 2-layer) + 4-head self-attention. Ladder escalation routes 60% of sessions to LR/XGBoost, saving GPU compute.",
+      "Found and fixed a label leak through live-demo testing rather than offline eval alone — a real bug caught by actually using the deployed system, then closed with regression tests.",
     color: "#00d4ff",
   },
   {
@@ -173,7 +174,7 @@ const ML_PROJECTS = [
     desc: "5 parallel causal estimators (PSM, DiD, T-Learner, X-Learner, CausalForestDML) on 14M-row Criteo dataset. Per-customer CATE with confidence intervals. Segments with 3.5x average lift identified.",
     stack: ["DoWhy", "EconML", "CausalForest", "SHAP", "MLflow", "PSI", "MMD"],
     metrics: ["CATE 3.5x", "14M rows", "53+ tests", "81% cov"],
-    github: "https://github.com/MohammedAhmeduddin",
+    github: "https://github.com/MohammedAhmeduddin/liftlab",
     live: "",
     highlight:
       "CausalForestDML honest splitting prevents leaf estimation bias. MMD kernel test flagged severe distribution shift at 0.136.",
@@ -182,53 +183,53 @@ const ML_PROJECTS = [
   {
     id: "loanlens",
     name: "LoanLens",
-    tagline: "AI Credit Risk Explainer — Reg-B Compliant",
+    tagline: "Explainable, Fair-Lending-Aware Credit Risk",
     type: "RAG + ML",
     typeClass: "term-pink",
-    badge: "Grounding 1.0",
-    desc: "XGBoost scorer + SHAP top-5 risk factors mapped to CFPB Reg-B codes, retrieved via ChromaDB RAG (9,977 regulatory chunks), synthesized into legally-grounded notices by GPT-4o-mini.",
+    badge: "Fairness Audited",
+    desc: "XGBoost credit model on 307K applications, calibrated (0.080 predicted vs 0.081 actual default rate). SHAP risk factors mapped to CFPB Reg-B codes via RAG over 9,977 regulatory chunks, with every citation verified in code — not just generated.",
     stack: [
       "XGBoost",
       "SHAP",
-      "LangChain",
+      "RAG",
       "ChromaDB",
-      "GPT-4o-mini",
+      "OpenAI",
       "dbt",
       "PostgreSQL",
+      "MLflow",
     ],
-    metrics: ["AUC 0.77", "Grounding 1.0", "96 tests", "<4s E2E"],
-    github: "https://github.com/MohammedAhmeduddin",
+    metrics: ["AUC 0.770", "Calibrated", "4/5ths Pass", "203 tests"],
+    github: "https://github.com/MohammedAhmeduddin/loanlens",
     live: "https://huggingface.co/spaces/AhmeduddinMohammed/loanlens",
     highlight:
-      "Function calling forces structured JSON at temperature=0 for legal determinism. Cosine similarity threshold 0.7 blocks hallucination from weak retrievals.",
+      "Removed sex, marital status, and age at only 0.004 AUC cost; passed the four-fifths fairness test and fixed 12 audit defects found during review.",
     color: "#f472b6",
   },
   {
     id: "careagent",
     name: "CareAgent",
-    tagline: "Multi-Agent Healthcare Analytics Pipeline",
+    tagline: "Multi-Agent Analysis of Medicare Billing Patterns",
     type: "LLM Agents",
     typeClass: "term-green",
-    badge: "GCP Cloud Run",
-    desc: "LangGraph StateGraph routing 5 specialized agents over 10K CMS Medicare providers. Supervisor dispatches to DataCleaner, Statistical scorer, Isolation Forest anomaly detector, Summarizer, and Reporter.",
+    badge: "$4.78B Tracked",
+    desc: "LangGraph StateGraph routing 5 specialized agents over 39,694 real NJ Medicare providers ($4.78B in payments across 71 specialties). Every LLM-generated summary number is verified against source data in code — not trusted blindly.",
     stack: [
       "LangGraph",
-      "LangChain",
-      "GPT-4o-mini",
+      "OpenAI",
       "Isolation Forest",
-      "GCP Cloud Run",
+      "FastAPI",
       "PostgreSQL",
-      "MLflow",
+      "GCP Cloud Run",
+      "Secret Manager",
     ],
-    metrics: ["0.36s pipeline", "3% anomaly", "99 tests", "92% cov"],
+    metrics: ["3.7% outliers", "176 tests", "98.7% cov", "0.83s cached"],
     github: "https://github.com/MohammedAhmeduddin/careagent",
     live: "https://huggingface.co/spaces/AhmeduddinMohammed/careagent",
     highlight:
-      "Pre-reserved schema fields prevent inter-agent column bugs. Template fallback guarantees pipeline completion even on LLM rate limits or API outages.",
+      "Flagged 1,461 outliers (3.7%) via risk-adjusted peer comparison, confirmed by an Isolation Forest. A fingerprint cache cut repeat LLM calls from 4.7s to 0.83s.",
     color: "#10b981",
   },
 ];
-
 const OTHER_PROJECTS = [
   {
     id: "financial",
@@ -260,12 +261,12 @@ const OTHER_PROJECTS = [
   {
     id: "devtracker",
     name: "Portfolio Tracker",
-    tagline: "Full-Stack SaaS Dashboard",
+    tagline: "Full-Stack SaaS Dashboard Demo",
     type: "Full Stack",
     typeClass: "term-violet",
-    desc: "Auth-enabled developer management platform with protected routes, Recharts analytics, dark/light mode, live search, and Vercel CI/CD.",
+    desc: "Developer management platform demo with simulated login, Recharts analytics, dark/light mode, and live search, deployed via Vercel's Git integration.",
     stack: ["React", "TypeScript", "Recharts", "Vite", "Vercel"],
-    metrics: ["Auth + guards", "Live search", "Auto-deploy"],
+    metrics: ["Demo auth", "Live search", "Auto-deploy via Vercel"],
     github: "https://github.com/MohammedAhmeduddin/developer-portfolio-tracker",
     live: "https://developer-portfolio-tracker.vercel.app",
     color: "#8b5cf6",
@@ -1182,9 +1183,9 @@ export default function App() {
           >
             {[
               ["7", "Projects"],
-              ["369", "Tests"],
+              ["577", "Tests"],
               ["4+", "Roles"],
-              ["92%", "Coverage"],
+              ["91%", "Coverage"],
             ].map(([n, l]) => (
               <div
                 key={l}
@@ -1532,11 +1533,13 @@ export default function App() {
                     against real-world metrics.
                   </p>
                   <p>
-                    My work spans bidirectional LSTM networks achieving AUC
-                    0.9868, 5-estimator causal engines on 14M-row datasets
-                    revealing 3.5x promotion lift, legally-grounded adverse
-                    action notices via RAG, and LangGraph pipelines completing
-                    in 360ms on GCP Cloud Run.
+                    My work spans a 4-model cascade achieving AUC 0.958 (with a
+                    real label-leak bug caught and fixed via live testing), a
+                    5-estimator causal engine on a 14M-row dataset revealing
+                    3.5x promotion lift, a fair-lending-audited credit risk
+                    model with SHAP-grounded compliance notices, and a
+                    multi-agent LangGraph pipeline analyzing $4.78B in real
+                    Medicare payments.
                   </p>
                   <p>
                     I believe in owning the full stack — model architecture
@@ -1577,7 +1580,7 @@ export default function App() {
                     v: "Deployed pipelines with real metrics",
                   },
                   { k: "Stack", v: "PyTorch → FastAPI → Docker → GCP" },
-                  { k: "Testing", v: "369 tests · 4 ML projects" },
+                  { k: "Testing", v: "577 tests · 4 ML projects" },
                 ].map(({ k, v }) => (
                   <div
                     key={k}
@@ -1618,9 +1621,9 @@ export default function App() {
 
           {/* STATS */}
           <div className="card-grid card-grid-4">
-            <StatCard n={9868} label="BEST AUC ×10000" />
+            <StatCard n={958} label="BEST AUC ×1000" />
             <StatCard n={14} suffix="M" label="ROWS PROCESSED" />
-            <StatCard n={369} label="TOTAL TESTS" />
+            <StatCard n={577} label="TOTAL TESTS" />
             <StatCard n={7} label="PROJECTS SHIPPED" />
           </div>
 
