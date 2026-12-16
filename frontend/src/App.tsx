@@ -381,9 +381,9 @@ const SKILLS = [
 const EXPERIENCE = [
   {
     role: "ML Engineer",
-    company: "Ssoft Inc",
+    company: "FL Tech Solutions LLC",
     date: "Jul 2025 – Present",
-    location: "New Jersey, United States · On-site",
+    location: "Jersey City, NJ · Remote",
     badge: "Current Role",
     badgeClass: "term-green",
     points: [
